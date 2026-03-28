@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlexiMed — Tech Innovation Suite | Investor Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0F6E56; --teal-light: #E1F5EE; --teal-mid: #1D9E75; --teal-pale: #9FE1CB;
+    --navy: #042C53; --navy-mid: #185FA5; --navy-light: #E6F1FB; --navy-pale: #B5D4F4;
+    --amber: #BA7517; --amber-light: #FAEEDA; --amber-pale: #FAC775;
+    --coral: #993C1D; --coral-light: #FAECE7; --coral-pale: #F5C4B3;
+    --purple: #534AB7; --purple-light: #EEEDFE; --purple-pale: #CECBF6;
+    --green: #3B6D11; --green-light: #EAF3DE; --green-pale: #C0DD97;
+    --gray-100: #D3D1C7; --gray-200: #B4B2A9; --gray-50: #F1EFE8;
+    --text: #1a1a1a; --text-muted: #5F5E5A; --text-hint: #888780;
+    --bg: #FAFAF8; --surface: #FFFFFF; --border: rgba(0,0,0,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); }
+
+  /* NAV */
+  .nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--teal); font-weight: 600; }
+  .nav-logo span { color: var(--navy-mid); }
+  .nav-badge { background: var(--amber-light); color: var(--amber); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .nav-tabs { display: flex; gap: 4px; }
+  .nav-tab { padding: 6px 14px; border-radius: 6px; border: none; background: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text-muted); font-weight: 500; transition: all 0.2s; }
+  .nav-tab:hover { background: var(--gray-50); color: var(--text); }
+  .nav-tab.active { background: var(--teal-light); color: var(--teal); }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, #0c3a6b 60%, #0F6E56 100%); color: white; padding: 5rem 3rem 4rem; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin-bottom: 1rem; font-weight: 500; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.2; margin-bottom: 1rem; }
+  .hero p { font-size: 1.05rem; opacity: 0.8; max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.7; font-weight: 300; }
+  .hero-pillars { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .hero-pillar { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 1rem 1.5rem; min-width: 160px; cursor: pointer; transition: all 0.25s; }
+  .hero-pillar:hover, .hero-pillar.active { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.4); transform: translateY(-2px); }
+  .hero-pillar-icon { font-size: 1.5rem; margin-bottom: 6px; }
+  .hero-pillar h3 { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .hero-pillar p { font-size: 11px; opacity: 0.7; margin: 0; }
+
+  /* MAIN */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTION HEADERS */
+  .sec-header { margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1rem; }
+  .sec-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+  .sec-icon.ai { background: var(--teal-light); }
+  .sec-icon.bc { background: var(--purple-light); }
+  .sec-icon.ft { background: var(--amber-light); }
+  .sec-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--text); font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .sec-subtitle { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+  /* JOURNEY STEPPER */
+  .journey { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 2rem; }
+  .journey-header { background: var(--teal-light); padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--teal-pale); display: flex; align-items: center; justify-content: space-between; }
+  .journey-header h3 { font-size: 14px; font-weight: 600; color: var(--teal); }
+  .progress-bar-wrap { width: 220px; height: 6px; background: var(--teal-pale); border-radius: 3px; overflow: hidden; }
+  .progress-bar { height: 100%; background: var(--teal); border-radius: 3px; transition: width 0.4s ease; }
+  .steps-row { display: flex; gap: 0; overflow-x: auto; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .step-dot { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 80px; cursor: pointer; position: relative; }
+  .step-dot:not(:last-child)::after { content: ''; position: absolute; top: 14px; left: 60%; width: calc(100% - 20px); height: 2px; background: var(--gray-100); }
+  .step-dot.done::after { background: var(--teal); }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--gray-100); background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--text-muted); z-index: 1; transition: all 0.25s; }
+  .step-dot.done .step-num { background: var(--teal); border-color: var(--teal); color: white; }
+  .step-dot.current .step-num { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
+  .step-label { font-size: 10px; color: var(--text-hint); text-align: center; font-weight: 500; }
+  .step-dot.done .step-label { color: var(--teal); }
+  .step-dot.current .step-label { color: var(--teal); font-weight: 600; }
+
+  /* STEP CONTENT */
+  .step-content { padding: 1.5rem; }
+  .step-pane { display: none; }
+  .step-pane.active { display: block; animation: fadeIn 0.25s ease; }
+  .step-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 640px) { .step-grid { grid-template-columns: 1fr; } }
+  .info-card { background: var(--gray-50); border-radius: 10px; padding: 1rem; border: 1px solid var(--border); }
+  .info-card label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-hint); display: block; margin-bottom: 4px; }
+  .info-card .val { font-size: 15px; font-weight: 500; color: var(--text); }
+
+  /* AI BADGE */
+  .ai-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-light); border: 1px solid var(--teal-pale); border-radius: 20px; padding: 4px 12px; font-size: 11px; color: var(--teal); font-weight: 600; margin-bottom: 10px; }
+  .ai-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-mid); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+
+  /* AI ANALYSIS CARD */
+  .ai-analysis { background: var(--surface); border: 1.5px solid var(--teal-pale); border-radius: 12px; overflow: hidden; margin-top: 1rem; }
+  .ai-analysis-header { background: var(--teal-light); padding: 0.75rem 1rem; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--teal-pale); }
+  .ai-analysis-header span { font-size: 12px; font-weight: 600; color: var(--teal); }
+  .ai-analysis-body { padding: 1rem; font-size: 13.5px; line-height: 1.7; color: var(--text); }
+  .ai-analysis-body strong { color: var(--teal); font-weight: 600; }
+  .ai-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .ai-tag { background: var(--navy-light); color: var(--navy-mid); font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .ai-tag.alert { background: var(--amber-light); color: var(--amber); }
+  .ai-tag.green { background: var(--green-light); color: var(--green); }
+
+  /* EXPERT PANEL */
+  .expert-panel { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+  .expert-card { flex: 1; min-width: 200px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+  .expert-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+  .expert-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .expert-card p { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+  .expert-status { font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+  .dot-green { width: 6px; height: 6px; border-radius: 50%; background: #3B6D11; }
+
+  /* STEP ACTIONS */
+  .step-actions { display: flex; gap: 10px; margin-top: 1.25rem; }
+  .btn { padding: 9px 20px; border-radius: 8px; border: 1.5px solid; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .btn-primary { background: var(--teal); border-color: var(--teal); color: white; }
+  .btn-primary:hover { background: var(--teal-mid); }
+  .btn-outline { background: transparent; border-color: var(--border); color: var(--text-muted); }
+  .btn-outline:hover { border-color: var(--gray-200); color: var(--text); }
+  .btn-navy { background: var(--navy-mid); border-color: var(--navy-mid); color: white; }
+  .btn-amber { background: var(--amber); border-color: var(--amber); color: white; }
+
+  /* BLOCKCHAIN SECTION */
+  .bc-timeline { position: relative; padding-left: 2.5rem; }
+  .bc-timeline::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 2px; background: var(--purple-pale); }
+  .bc-event { position: relative; margin-bottom: 1.25rem; }
+  .bc-event::before { content: ''; position: absolute; left: -2.5rem; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 0 3px var(--purple-light); }
+  .bc-event.pending::before { background: var(--gray-200); box-shadow: 0 0 0 3px var(--gray-50); }
+  .bc-block { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+  .bc-block.verified { border-left: 3px solid var(--purple); }
+  .bc-block.pending { border-left: 3px solid var(--gray-200); opacity: 0.6; }
+  .bc-block-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .bc-block-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .bc-hash { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--purple); background: var(--purple-light); padding: 2px 8px; border-radius: 4px; }
+  .bc-meta { font-size: 11px; color: var(--text-hint); display: flex; gap: 12px; flex-wrap: wrap; }
+  .bc-verified-badge { font-size: 11px; font-weight: 600; color: var(--green); background: var(--green-light); padding: 2px 9px; border-radius: 20px; }
+  .bc-pending-badge { font-size: 11px; font-weight: 600; color: var(--text-hint); background: var(--gray-50); padding: 2px 9px; border-radius: 20px; }
+
+  /* BLOCKCHAIN STATS */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  @media (max-width: 640px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; text-align: center; }
+  .stat-card .stat-num { font-size: 1.6rem; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+  .stat-card .stat-lbl { font-size: 11px; color: var(--text-hint); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* FINTECH */
+  .loan-calc { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 1.5rem; }
+  .loan-calc-header { background: var(--amber-light); padding: 1rem 1.5rem; border-bottom: 1px solid var(--amber-pale); display: flex; align-items: center; gap: 8px; }
+  .loan-calc-header h3 { font-size: 14px; font-weight: 600; color: var(--amber); }
+  .loan-calc-body { padding: 1.5rem; }
+  .loan-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+  @media (max-width: 640px) { .loan-row { grid-template-columns: 1fr; } }
+  .form-field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-hint); margin-bottom: 5px; font-weight: 600; }
+  .form-field input, .form-field select { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--surface); transition: border-color 0.2s; }
+  .form-field input:focus, .form-field select:focus { outline: none; border-color: var(--amber); }
+  .emi-result { background: linear-gradient(135deg, var(--navy) 0%, #0c3a6b 100%); color: white; border-radius: 12px; padding: 1.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+  .emi-item label { font-size: 10px; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+  .emi-item .emi-val { font-size: 1.4rem; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+  .emi-item .emi-sub { font-size: 10px; opacity: 0.55; margin-top: 3px; }
+  @media (max-width: 640px) { .emi-result { grid-template-columns: 1fr; } }
+
+  /* ELIGIBILITY */
+  .eligibility-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  @media (max-width: 640px) { .eligibility-grid { grid-template-columns: 1fr; } }
+  .eli-card { border-radius: 10px; padding: 1rem; border: 1px solid; }
+  .eli-card.approved { background: var(--green-light); border-color: var(--green-pale); }
+  .eli-card.review { background: var(--amber-light); border-color: var(--amber-pale); }
+  .eli-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .eli-card.approved h4 { color: var(--green); }
+  .eli-card.review h4 { color: var(--amber); }
+  .eli-card ul { padding-left: 1rem; font-size: 12px; color: var(--text-muted); line-height: 1.8; }
+  .lender-row { display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+  .lender-badge { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+
+  /* OVERVIEW */
+  .overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 2rem; }
+  @media (max-width: 768px) { .overview-grid { grid-template-columns: 1fr; } }
+  .ov-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; cursor: pointer; transition: all 0.25s; }
+  .ov-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+  .ov-card.teal { border-top: 3px solid var(--teal); }
+  .ov-card.purple { border-top: 3px solid var(--purple); }
+  .ov-card.amber { border-top: 3px solid var(--amber); }
+  .ov-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .ov-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--text); margin-bottom: 0.5rem; }
+  .ov-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+  .ov-metrics { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .ov-metric { background: var(--gray-50); border-radius: 6px; padding: 5px 10px; }
+  .ov-metric .m-val { font-size: 15px; font-weight: 600; color: var(--text); font-family: 'JetBrains Mono', monospace; }
+  .ov-metric .m-lbl { font-size: 10px; color: var(--text-hint); text-transform: uppercase; letter-spacing: 0.3px; }
+  .ov-cta { font-size: 12px; font-weight: 600; color: var(--navy-mid); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+
+  /* MARKET OPPORTUNITY */
+  .market-bar { margin-bottom: 0.75rem; }
+  .market-bar label { font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .market-bar label span { font-weight: 600; color: var(--text); }
+  .bar-track { height: 10px; background: var(--gray-50); border-radius: 5px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 5px; }
+
+  /* FLOW DIAGRAM */
+  .flow-diagram { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .flow-title { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1.25rem; }
+  .flow-row { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+  .flow-node { background: var(--gray-50); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 600; color: var(--text); text-align: center; white-space: nowrap; }
+  .flow-node.ai { background: var(--teal-light); border-color: var(--teal-pale); color: var(--teal); }
+  .flow-node.bc { background: var(--purple-light); border-color: var(--purple-pale); color: var(--purple); }
+  .flow-node.ft { background: var(--amber-light); border-color: var(--amber-pale); color: var(--amber); }
+  .flow-node.expert { background: var(--navy-light); border-color: var(--navy-pale); color: var(--navy-mid); }
+  .flow-arrow { color: var(--gray-200); font-size: 16px; padding: 0 4px; }
+  .flow-row-label { font-size: 10px; color: var(--text-hint); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .flow-stage { margin-bottom: 1rem; }
+
+  /* MISC */
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+  .section-divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+  .typing { display: inline; }
+  .cursor { animation: blink 0.8s step-end infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+  .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--teal); color: white; padding: 10px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 999; opacity: 0; transform: translateY(10px); transition: all 0.3s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Flexi<span>Med</span> <span style="font-family:'DM Sans',sans-serif;font-size:11px;color:var(--text-hint);font-weight:400;margin-left:4px;">by eHealthFlex</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('overview')">Overview</button>
+    <button class="nav-tab" onclick="showSection('ai')">AI Journey</button>
+    <button class="nav-tab" onclick="showSection('blockchain')">Blockchain</button>
+    <button class="nav-tab" onclick="showSection('fintech')">FinTech</button>
+  </div>
+  <div class="nav-badge">Investor Demo</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Technology Innovation Showcase</div>
+  <h1>Medical Tourism,<br>Reimagined with Technology</h1>
+  <p>FlexiMed integrates AI-assisted diagnostics, blockchain-secured records, and embedded FinTech — delivering a seamless, trustworthy, and financially accessible patient journey.</p>
+  <div class="hero-pillars">
+    <div class="hero-pillar" onclick="showSection('ai')">
+      <div class="hero-pillar-icon">🧠</div>
+      <h3>AI + Expert Care</h3>
+      <p>Smart triage & routing</p>
+    </div>
+    <div class="hero-pillar" onclick="showSection('blockchain')">
+      <div class="hero-pillar-icon">🔐</div>
+      <h3>Blockchain Records</h3>
+      <p>Immutable health data</p>
+    </div>
+    <div class="hero-pillar" onclick="showSection('fintech')">
+      <div class="hero-pillar-icon">💳</div>
+      <h3>FinTech Module</h3>
+      <p>Loans & EMI for care</p>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- =========== OVERVIEW =========== -->
+<div id="sec-overview" class="section active">
+  <div class="sec-header">
+    <div class="sec-icon ai">🌐</div>
+    <div>
+      <div class="sec-title">Platform Technology Overview</div>
+      <div class="sec-subtitle">Three integrated pillars that transform FlexiMed from a directory into a full-stack medical tourism operating system</div>
+    </div>
+  </div>
+
+  <div class="overview-grid">
+    <div class="ov-card teal" onclick="showSection('ai')">
+      <div class="ov-icon">🧠</div>
+      <h3>AI-Powered Patient Journey</h3>
+      <p>AI assists at every critical step — from symptom screening to hospital matching — with mandatory specialist review at 4 key junctures for clinical safety.</p>
+      <div class="ov-metrics">
+        <div class="ov-metric"><div class="m-val">4</div><div class="m-lbl">AI Touchpoints</div></div>
+        <div class="ov-metric"><div class="m-val">~87%</div><div class="m-lbl">Match Accuracy</div></div>
+      </div>
+      <br>
+      <span class="ov-cta" onclick="showSection('ai')">Explore AI Journey →</span>
+    </div>
+    <div class="ov-card purple" onclick="showSection('blockchain')">
+      <div class="ov-icon">🔐</div>
+      <h3>Blockchain Data Security</h3>
+      <p>Every patient record, consent, and transaction is anchored to an immutable blockchain ledger — giving hospitals, insurers, and patients full auditability.</p>
+      <div class="ov-metrics">
+        <div class="ov-metric"><div class="m-val">256-bit</div><div class="m-lbl">Encryption</div></div>
+        <div class="ov-metric"><div class="m-val">100%</div><div class="m-lbl">Audit Trail</div></div>
+      </div>
+      <br>
+      <span class="ov-cta" onclick="showSection('blockchain')">View Blockchain →</span>
+    </div>
+    <div class="ov-card amber" onclick="showSection('fintech')">
+      <div class="ov-icon">💳</div>
+      <h3>Integrated FinTech</h3>
+      <p>EMI plans, medical loans, and multi-currency settlements embedded directly in the patient flow — no redirects, no friction, instant sanction decisions.</p>
+      <div class="ov-metrics">
+        <div class="ov-metric"><div class="m-val">3</div><div class="m-lbl">Lending Partners</div></div>
+        <div class="ov-metric"><div class="m-val">&lt;2min</div><div class="m-lbl">Sanction Time</div></div>
+      </div>
+      <br>
+      <span class="ov-cta" onclick="showSection('fintech')">Try Calculator →</span>
+    </div>
+  </div>
+
+  <!-- Integrated Patient Flow -->
+  <div class="flow-diagram">
+    <div class="flow-title">Integrated technology flow — patient journey</div>
+    <div class="flow-stage">
+      <div class="flow-row-label">Registration & Screening</div>
+      <div class="flow-row">
+        <div class="flow-node">Patient Registers</div><div class="flow-arrow">→</div>
+        <div class="flow-node ai">🧠 AI Symptom Screen</div><div class="flow-arrow">→</div>
+        <div class="flow-node bc">🔐 Record Anchored</div><div class="flow-arrow">→</div>
+        <div class="flow-node expert">👨‍⚕️ Expert Review</div>
+      </div>
+    </div>
+    <div class="flow-stage">
+      <div class="flow-row-label">Hospital Matching & Cost</div>
+      <div class="flow-row">
+        <div class="flow-node ai">🧠 AI Hospital Match</div><div class="flow-arrow">→</div>
+        <div class="flow-node">Cost Estimate</div><div class="flow-arrow">→</div>
+        <div class="flow-node ft">💳 EMI / Loan Offer</div><div class="flow-arrow">→</div>
+        <div class="flow-node bc">🔐 Consent Logged</div>
+      </div>
+    </div>
+    <div class="flow-stage" style="margin-bottom:0">
+      <div class="flow-row-label">Treatment & Post-Care</div>
+      <div class="flow-row">
+        <div class="flow-node">Treatment Begins</div><div class="flow-arrow">→</div>
+        <div class="flow-node ai">🧠 AI Recovery Track</div><div class="flow-arrow">→</div>
+        <div class="flow-node expert">👨‍⚕️ Follow-up Review</div><div class="flow-arrow">→</div>
+        <div class="flow-node bc">🔐 Records Sealed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Market numbers -->
+  <div class="two-col">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;">
+      <div class="flow-title">Market opportunity</div>
+      <div class="market-bar">
+        <label>Medical Tourism (Global) <span>$179B by 2026</span></label>
+        <div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--teal);"></div></div>
+      </div>
+      <div class="market-bar">
+        <label>India Medical Tourism Share <span>$14.3B</span></label>
+        <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--navy-mid);"></div></div>
+      </div>
+      <div class="market-bar">
+        <label>Health AI Market <span>$45.2B by 2026</span></label>
+        <div class="bar-track"><div class="bar-fill" style="width:72%;background:var(--purple);"></div></div>
+      </div>
+      <div class="market-bar">
+        <label>MedFinTech Addressable <span>$8.6B</span></label>
+        <div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--amber);"></div></div>
+      </div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;">
+      <div class="flow-title">Competitive differentiation</div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <div style="padding:0.75rem;background:var(--teal-light);border-radius:8px;border-left:3px solid var(--teal);">
+          <div style="font-size:13px;font-weight:600;color:var(--teal);margin-bottom:3px;">AI + Human Hybrid Model</div>
+          <div style="font-size:12px;color:var(--text-muted);">Not pure AI — expert review gates ensure clinical safety and regulatory compliance</div>
+        </div>
+        <div style="padding:0.75rem;background:var(--purple-light);border-radius:8px;border-left:3px solid var(--purple);">
+          <div style="font-size:13px;font-weight:600;color:var(--purple);margin-bottom:3px;">Blockchain-Native Records</div>
+          <div style="font-size:12px;color:var(--text-muted);">Only platform offering tamper-proof, cross-border portable medical records</div>
+        </div>
+        <div style="padding:0.75rem;background:var(--amber-light);border-radius:8px;border-left:3px solid var(--amber);">
+          <div style="font-size:13px;font-weight:600;color:var(--amber);margin-bottom:3px;">Embedded Medical FinTech</div>
+          <div style="font-size:12px;color:var(--text-muted);">Removes the #1 barrier to medical tourism — affordability — with in-flow EMI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========== AI JOURNEY =========== -->
+<div id="sec-ai" class="section">
+  <div class="sec-header">
+    <div class="sec-icon ai">🧠</div>
+    <div>
+      <div class="sec-title">AI-Assisted Patient Journey</div>
+      <div class="sec-subtitle">AI guides the patient intelligently at every stage. At 4 critical junctures, a qualified specialist reviews and validates the AI recommendation before proceeding.</div>
+    </div>
+  </div>
+
+  <div class="journey">
+    <div class="journey-header">
+      <h3>Patient Journey — Interactive Demo</h3>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:12px;color:var(--teal);">Progress</span>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar" style="width:14%"></div></div>
+      </div>
+    </div>
+    <div class="steps-row" id="steps-row">
+      <!-- steps injected by JS -->
+    </div>
+    <div class="step-content" id="step-content">
+      <!-- panes injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- =========== BLOCKCHAIN =========== -->
+<div id="sec-blockchain" class="section">
+  <div class="sec-header">
+    <div class="sec-icon bc">🔐</div>
+    <div>
+      <div class="sec-title">Blockchain-Secured Health Records</div>
+      <div class="sec-subtitle">Every event in the patient journey is immutably recorded on a permissioned healthcare blockchain — providing complete auditability, tamper-proof consent, and cross-border data portability.</div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-num" style="color:var(--purple);">2,847</div><div class="stat-lbl">Blocks Written</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--teal);">100%</div><div class="stat-lbl">Integrity Score</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--navy-mid);">0</div><div class="stat-lbl">Tamper Events</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--green);">HS256</div><div class="stat-lbl">Hash Standard</div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div style="font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:1rem;">Live patient blockchain — Arjun Mehta (Demo)</div>
+      <div class="bc-timeline" id="bc-timeline">
+        <!-- events injected by JS -->
+      </div>
+      <button class="btn btn-outline" style="margin-top:1rem;font-size:12px;" onclick="addBlockchainEvent()">+ Simulate Next Event</button>
+    </div>
+    <div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem;">
+        <div style="font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:1rem;">Why blockchain for healthcare?</div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--purple-light);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">🔑</div>
+            <div><div style="font-size:13px;font-weight:600;margin-bottom:2px;">Patient Data Ownership</div><div style="font-size:12px;color:var(--text-muted);">Patients own a cryptographic key to their records — no hospital can modify or withhold data</div></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">🌐</div>
+            <div><div style="font-size:13px;font-weight:600;margin-bottom:2px;">Cross-Border Portability</div><div style="font-size:12px;color:var(--text-muted);">Records verified by any hospital in our network — no repeated tests or lost reports during travel</div></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--amber-light);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">⚖️</div>
+            <div><div style="font-size:13px;font-weight:600;margin-bottom:2px;">Regulatory Compliance</div><div style="font-size:12px;color:var(--text-muted);">Audit trail satisfies DPDP Act (India), HIPAA, GDPR — reducing legal exposure for all partners</div></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">🤝</div>
+            <div><div style="font-size:13px;font-weight:600;margin-bottom:2px;">Insurer Trust Signal</div><div style="font-size:12px;color:var(--text-muted);">Immutable records accelerate insurance claims and reduce fraud — attractive to insurer partnerships</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--purple-light);border-radius:10px;padding:1rem;border:1px solid var(--purple-pale);">
+        <div style="font-size:12px;font-weight:600;color:var(--purple);margin-bottom:6px;">Technology Stack</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;">
+          Permissioned blockchain (Hyperledger Fabric) · SHA-256 hashing · AES-256 encryption at rest · Role-based access control (RBAC) · Zero-knowledge proof for identity verification
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========== FINTECH =========== -->
+<div id="sec-fintech" class="section">
+  <div class="sec-header">
+    <div class="sec-icon ft">💳</div>
+    <div>
+      <div class="sec-title">Integrated Medical FinTech Module</div>
+      <div class="sec-subtitle">Affordability should never be a barrier to healthcare. FlexiMed embeds instant loan sanction and EMI structuring directly inside the patient booking flow.</div>
+    </div>
+  </div>
+
+  <div class="loan-calc">
+    <div class="loan-calc-header">
+      <span style="font-size:1.2rem;">💳</span>
+      <h3>Medical Finance Calculator — Live Demo</h3>
+    </div>
+    <div class="loan-calc-body">
+      <div class="loan-row">
+        <div class="form-field">
+          <label>Treatment Cost (₹)</label>
+          <input type="number" id="loan-amount" value="350000" min="50000" max="5000000" step="10000" oninput="calcEMI()">
+        </div>
+        <div class="form-field">
+          <label>Tenure (Months)</label>
+          <select id="loan-tenure" onchange="calcEMI()">
+            <option value="6">6 Months</option>
+            <option value="12" selected>12 Months</option>
+            <option value="18">18 Months</option>
+            <option value="24">24 Months</option>
+            <option value="36">36 Months</option>
+            <option value="48">48 Months</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Annual Interest Rate (%)</label>
+          <select id="loan-rate" onchange="calcEMI()">
+            <option value="10.5">10.5% — Excellent Credit</option>
+            <option value="12" selected>12.0% — Good Credit</option>
+            <option value="14">14.0% — Standard</option>
+            <option value="16">16.0% — Limited History</option>
+          </select>
+        </div>
+      </div>
+      <div class="emi-result" id="emi-result">
+        <div class="emi-item"><label>Monthly EMI</label><div class="emi-val" id="emi-monthly">₹0</div><div class="emi-sub">Auto-debited</div></div>
+        <div class="emi-item"><label>Total Interest</label><div class="emi-val" id="emi-interest">₹0</div><div class="emi-sub">Over loan period</div></div>
+        <div class="emi-item"><label>Total Payable</label><div class="emi-val" id="emi-total">₹0</div><div class="emi-sub">Principal + Interest</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div style="font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:1rem;">Eligibility Assessment — AI Powered</div>
+      <div class="eligibility-grid">
+        <div class="eli-card approved">
+          <h4>✅ Instant Approval Path</h4>
+          <ul>
+            <li>CIBIL score ≥ 700</li>
+            <li>Income ≥ ₹30,000/mo</li>
+            <li>Employment: Salaried</li>
+            <li>Loan ≤ ₹5L</li>
+          </ul>
+        </div>
+        <div class="eli-card review">
+          <h4>⏳ Manual Review Path</h4>
+          <ul>
+            <li>CIBIL 600–699</li>
+            <li>Self-employed / NRI</li>
+            <li>Loan ₹5L–₹20L</li>
+            <li>Co-applicant route</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:1rem;">
+        <div style="font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.75rem;">Lending Partners (Demo)</div>
+        <div class="lender-row">
+          <div class="lender-badge">Bajaj Finserv</div>
+          <div class="lender-badge">HDFC Credila</div>
+          <div class="lender-badge">Arogya Finance</div>
+          <div class="lender-badge">+ Add Partner</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;">
+        <div style="font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:1rem;">Why embed FinTech in medical tourism?</div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div style="padding:0.75rem;background:var(--amber-light);border-radius:8px;">
+            <div style="font-size:13px;font-weight:600;color:var(--amber);margin-bottom:3px;">68% of patients cite cost as #1 barrier</div>
+            <div style="font-size:12px;color:var(--text-muted);">Removing this unlocks a far larger addressable market</div>
+          </div>
+          <div style="padding:0.75rem;background:var(--green-light);border-radius:8px;">
+            <div style="font-size:13px;font-weight:600;color:var(--green);margin-bottom:3px;">Revenue from loan origination fees</div>
+            <div style="font-size:12px;color:var(--text-muted);">FlexiMed earns a referral fee per loan sanctioned — a high-margin revenue line</div>
+          </div>
+          <div style="padding:0.75rem;background:var(--navy-light);border-radius:8px;">
+            <div style="font-size:13px;font-weight:600;color:var(--navy-mid);margin-bottom:3px;">Hospitals get guaranteed payment</div>
+            <div style="font-size:12px;color:var(--text-muted);">Lenders disburse directly to hospitals, eliminating collection risk</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-top:1rem;">
+        <div style="font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.75rem;">Supported Payment Instruments</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="tag" style="background:var(--amber-light);color:var(--amber);">Medical Loan</span>
+          <span class="tag" style="background:var(--teal-light);color:var(--teal);">No-cost EMI</span>
+          <span class="tag" style="background:var(--navy-light);color:var(--navy-mid);">Insurance Direct</span>
+          <span class="tag" style="background:var(--green-light);color:var(--green);">International Wire</span>
+          <span class="tag" style="background:var(--purple-light);color:var(--purple);">Crypto (pilot)</span>
+          <span class="tag" style="background:var(--coral-light);color:var(--coral);">Co-applicant</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== NAV =====================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const order = ['overview','ai','blockchain','fintech'];
+  tabs[order.indexOf(id)].classList.add('active');
+  window.scrollTo({ top: 250, behavior: 'smooth' });
+}
+
+// ===================== TOAST =====================
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// ===================== AI JOURNEY =====================
+const steps = [
+  { label: 'Register', short: '1' },
+  { label: 'AI Triage', short: '2' },
+  { label: 'Expert Review', short: '3' },
+  { label: 'Hospital Match', short: '4' },
+  { label: 'Cost & Finance', short: '5' },
+  { label: 'Consent', short: '6' },
+  { label: 'Post-Treatment', short: '7' },
+];
+
+const panes = [
+  // Step 0: Register
+  `<div class="step-pane active" id="pane-0">
+    <div class="ai-badge"><div class="ai-pulse"></div> System Ready</div>
+    <h3 style="font-size:16px;font-weight:600;margin-bottom:0.75rem;">Patient Registration</h3>
+    <div class="step-grid">
+      <div class="info-card"><label>Full Name</label><div class="val">Arjun Mehta</div></div>
+      <div class="info-card"><label>Country</label><div class="val">Nigeria 🇳🇬</div></div>
+      <div class="info-card"><label>Age</label><div class="val">54 years</div></div>
+      <div class="info-card"><label>Primary Concern</label><div class="val">Knee replacement (bilateral)</div></div>
+    </div>
+    <div class="ai-analysis" style="margin-top:1rem;">
+      <div class="ai-analysis-header"><span>🔐 Blockchain</span><span style="margin-left:auto;font-size:11px;color:var(--text-hint);">Record #BC-2847 anchored</span></div>
+      <div class="ai-analysis-body">Patient identity verified via OTP + document upload. Registration data encrypted and <strong>anchored to blockchain</strong> — hash: <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--purple);">0x4f2a...c89b</span></div>
+    </div>
+    <div class="step-actions"><button class="btn btn-primary" onclick="goStep(1)">Begin AI Triage →</button></div>
+  </div>`,
+
+  // Step 1: AI Triage
+  `<div class="step-pane" id="pane-1">
+    <div class="ai-badge"><div class="ai-pulse"></div> AI Analysis Running</div>
+    <h3 style="font-size:16px;font-weight:600;margin-bottom:0.75rem;">AI Symptom Triage & Risk Screening</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Patient uploaded MRI reports and described symptoms. Our AI model analyses clinical indicators, flags risks, and suggests specialty routing — before any human intervention.</p>
+    <div class="ai-analysis">
+      <div class="ai-analysis-header"><span>🧠 AI Clinical Analysis</span><span style="margin-left:auto;font-size:11px;color:var(--text-hint);">Confidence: 91%</span></div>
+      <div class="ai-analysis-body">
+        Analysis of uploaded MRI scans and symptom description indicates <strong>Grade III bilateral osteoarthritis</strong> with significant cartilage degradation. No red-flag neurological signs detected. BMI (29.4) places patient in <strong>moderate surgical risk</strong> category — anaesthesia protocol review recommended.<br><br>
+        Estimated recovery window: <strong>6–8 weeks</strong> with physiotherapy. Suitable for Joint Replacement pathway.
+        <div class="ai-tags">
+          <span class="ai-tag alert">⚠ BMI Risk Flag</span>
+          <span class="ai-tag green">✓ Cardiac Clear</span>
+          <span class="ai-tag green">✓ No Contraindications</span>
+          <span class="ai-tag">→ Orthopaedics Pathway</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--amber-light);border-radius:10px;padding:1rem;margin-top:1rem;border:1px solid var(--amber-pale);">
+      <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:4px;">⚡ Expert Review Gate — MANDATORY</div>
+      <div style="font-size:12px;color:var(--text-muted);">AI has flagged a moderate risk factor. A qualified orthopaedic specialist must review and approve this triage before the patient journey proceeds. This is non-negotiable in the FlexiMed protocol.</div>
+    </div>
+    <div class="step-actions"><button class="btn btn-primary" onclick="goStep(2)">Send to Specialist →</button><button class="btn btn-outline" onclick="goStep(0)">← Back</button></div>
+  </div>`,
+
+  // Step 2: Expert Review
+  `<div class="step-pane" id="pane-2">
+    <div class="ai-badge"><div class="ai-pulse"></div> Awaiting Expert Sign-off</div>
+    <h3 style="font-size:16px;font-weight:600;margin-bottom:0.75rem;">Specialist Expert Review</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">AI recommendations are presented to a qualified specialist on our panel. The expert reviews, may add notes, and provides final approval — maintaining clinical accountability.</p>
+    <div class="expert-panel">
+      <div class="expert-card">
+        <div class="expert-avatar" style="background:var(--navy-light);color:var(--navy-mid);">RK</div>
+        <h4>Dr. R. Krishnamurti</h4>
+        <p>MS Orthopaedics · 22 yrs exp<br>Apollo Hospitals, Chennai</p>
+        <div class="expert-status"><div class="dot-green"></div><span style="color:var(--green);font-size:11px;">Reviewed & Approved</span></div>
+      </div>
+      <div style="flex:2;min-width:240px;">
+        <div class="ai-analysis">
+          <div class="ai-analysis-header"><span>👨‍⚕️ Expert Notes</span><span style="margin-left:auto;font-size:11px;color:var(--text-hint);">Signed digitally — BC verified</span></div>
+          <div class="ai-analysis-body">AI assessment is <strong>clinically sound</strong>. Concur on Grade III bilateral OA diagnosis. BMI concern noted — pre-op physiotherapy for 3 weeks recommended to improve surgical outcomes. Patient is a <strong>suitable candidate</strong> for bilateral knee replacement. Recommend Dr. Naresh Kumar, Fortis Gurgaon or Dr. Shetty, NH Bangalore. <br><br><strong>Approval granted</strong> — patient may proceed to hospital matching.</div>
+        </div>
+      </div>
+    </div>
+    <div class="step-actions"><button class="btn btn-primary" onclick="goStep(3)">Proceed to Hospital Match →</button><button class="btn btn-outline" onclick="goStep(1)">← Back</button></div>
+  </div>`,
+
+  // Step 3: Hospital Match
+  `<div class="step-pane" id="pane-3">
+    <div class="ai-badge"><div class="ai-pulse"></div> AI Matching Engine</div>
+    <h3 style="font-size:16px;font-weight:600;margin-bottom:0.75rem;">AI-Powered Hospital & Surgeon Matching</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Our AI scores 400+ hospitals across 12 parameters — specialty outcomes, cost, accreditation, language support, travel logistics — to surface the best 3 matches for this patient's profile.</p>
+    <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1rem;">
+      ${[
+        {name:'Fortis Memorial, Gurgaon',score:94,badge:'Best Match',color:'teal',cost:'₹3.2L–₹3.8L',jci:'JCI Accredited',surgeon:'Dr. Naresh Kumar'},
+        {name:'Narayana Health, Bangalore',score:89,badge:'Best Value',color:'green',cost:'₹2.4L–₹2.9L',jci:'NABH Accredited',surgeon:'Dr. Shetty'},
+        {name:'Apollo Hospitals, Chennai',score:85,badge:'Specialist Hub',color:'navy',cost:'₹3.5L–₹4.1L',jci:'JCI + NABH',surgeon:'Dr. R. Krishnamurti'},
+      ].map(h => `<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+            <span style="font-size:14px;font-weight:600;">${h.name}</span>
+            <span class="tag" style="background:var(--${h.color}-light);color:var(--${h.color});">${h.badge}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);">Surgeon: ${h.surgeon} · ${h.jci}</div>
+        </div>
+        <div style="text-align:center;min-width:70px;"><div style="font-size:1.3rem;font-weight:700;color:var(--${h.color});">${h.score}</div><div style="font-size:10px;color:var(--text-hint);text-transform:uppercase;">AI Score</div></div>
+        <div style="text-align:right;min-width:100px;"><div style="font-size:14px;font-weight:600;">${h.cost}</div><div style="font-size:11px;color:var(--text-hint);">Estimated</div></div>
+      </div>`).join('')}
+    </div>
+    <div class="step-actions"><button class="btn btn-primary" onclick="goStep(4)">Select & Check Finance →</button><button class="btn btn-outline" onclick="goStep(2)">← Back</button></div>
+  </div>`,
+
+  // Step 4: Cost & Finance
+  `<div class="step-pane" id="pane-4">
+    <div class="ai-badge"><div class="ai-pulse"></div> FinTech Module Active</div>
+    <h3 style="font-size:16px;font-weight:600;margin-bottom:0.75rem;">Cost Estimation & Finance Options</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Selected: Fortis Memorial, Gurgaon. Total estimated cost including hospital stay, surgery, physiotherapy and FlexiMed coordination — ₹3,65,000. FinTech module instantly surfaces payment options.</p>
+    <div class="step-grid">
+      <div class="info-card"><label>Procedure</label><div class="val">Bilateral Knee Replacement</div></div>
+      <div class="info-card"><label>Hospital</label><div class="val">Fortis Memorial, Gurgaon</div></div>
+      <div class="info-card"><label>Total Estimate</label><div class="val" style="color:var(--navy-mid);font-size:1.2rem;">₹3,65,000</div></div>
+      <div class="info-card"><label>Stay Duration</label><div class="val">7–10 days</div></div>
+    </div>
+    <div style="display:flex;gap:0.75rem;margin-top:1rem;flex-wrap:wrap;">
+      <div style="flex:1;min-width:180px;background:var(--teal-light);border:1px solid var(--teal-pale);border-radius:10px;padding:1rem;">
+        <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;">No-Cost EMI (12 months)</div>
+        <div style="font-size:1.2rem;font-weight:700;color:var(--text);">₹30,417/mo</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">0% interest via partner bank</div>
+      </div>
+      <div style="flex:1;min-width:180px;background:var(--amber-light);border:1px solid var(--amber-pale);border-radius:10px;padding:1rem;">
+        <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:6px;">Medical Loan (24 months)</div>
+        <div style="font-size:1.2rem;font-weight:700;color:var(--text);">₹17,240/mo</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">@ 12% p.a. — Arogya Finance</div>
+      </div>
+      <div style="flex:1;min-width:180px;background:var(--purple-light);border:1px solid var(--purple-pale);border-radius:10px;padding:1rem;">
+        <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:6px;">Full Payment</div>
+        <div style="font-size:1.2rem;font-weight:700;color:var(--text);">₹3,65,000</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">2% discount applied</div>
+      </div>
+    </div>
+    <div class="step-actions"><button class="btn btn-amber" onclick="goStep(5)">Confirm & Get Consent →</button><button class="btn btn-outline" onclick="goStep(3)">← Back</button></div>
+  </div>`,
+
+  // Step 5: Consent
+  `<div class="step-pane" id="pane-5">
+    <div class="ai-badge"><div class="ai-pulse"></div> Blockchain Consent Recording</div>
+    <h3 style="font-size:16px;font-weight:600;margin-bottom:0.75rem;">Digital Consent & Data Authorisation</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Patient digitally signs consent for treatment, data sharing, and financial agreement. Each consent is individually hashed and anchored to blockchain — creating an immutable, timestamped legal record.</p>
+    <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1rem;">
+      ${['Treatment consent — Bilateral Knee Replacement @ Fortis Memorial','Data sharing consent — Medical records with assigned surgeon & hospital','Financial consent — EMI plan ₹30,417/mo × 12 via HDFC Credila','Travel & accommodation booking authorisation','Post-treatment follow-up communication consent'].map((c,i) => `
+        <div style="display:flex;align-items:center;gap:10px;padding:0.75rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+          <div style="width:20px;height:20px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:10px;color:white;flex-shrink:0;">✓</div>
+          <span style="font-size:13px;flex:1;">${c}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--purple);background:var(--purple-light);padding:2px 7px;border-radius:4px;">#BC-28${47+i}</span>
+        </div>`).join('')}
+    </div>
+    <div class="ai-analysis">
+      <div class="ai-analysis-header"><span>🔐 Blockchain Confirmation</span><span style="margin-left:auto;font-size:11px;color:var(--green);font-weight:600;">✓ All consents verified</span></div>
+      <div class="ai-analysis-body">5 consent records written to blockchain. Patient cryptographic key: <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--purple);">PKI-AM-2847-NG</span>. Records are <strong>tamper-proof</strong> and auditable by hospital, insurer, and regulatory authorities.</div>
+    </div>
+    <div class="step-actions"><button class="btn btn-primary" onclick="goStep(6)">Complete Journey →</button><button class="btn btn-outline" onclick="goStep(4)">← Back</button></div>
+  </div>`,
+
+  // Step 6: Post-treatment
+  `<div class="step-pane" id="pane-6">
+    <div class="ai-badge"><div class="ai-pulse"></div> AI Recovery Monitoring</div>
+    <h3 style="font-size:16px;font-weight:600;margin-bottom:0.75rem;">Post-Treatment AI Recovery Tracking</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Treatment completed successfully. AI now monitors recovery via weekly digital check-ins, physiotherapy progress reports, and pain scores — flagging any anomalies to the treating physician.</p>
+    <div class="step-grid">
+      <div class="info-card"><label>Surgery Date</label><div class="val">15 April 2025</div></div>
+      <div class="info-card"><label>Recovery Status</label><div class="val" style="color:var(--green);font-weight:700;">On Track ✓</div></div>
+      <div class="info-card"><label>Pain Score (Week 3)</label><div class="val">2.4 / 10</div></div>
+      <div class="info-card"><label>Mobility Index</label><div class="val">68% → Target 90%</div></div>
+    </div>
+    <div class="ai-analysis" style="margin-top:1rem;">
+      <div class="ai-analysis-header"><span>🧠 AI Recovery Report — Week 3</span></div>
+      <div class="ai-analysis-body">Recovery trajectory is <strong>above average</strong> for bilateral knee replacement. Pain score declined from 7.2 to 2.4 — consistent with expected post-op curve. Pre-op physiotherapy preparation appears to have had a <strong>positive impact</strong> on recovery speed. Next specialist teleconsult scheduled: 5 May 2025.<div class="ai-tags"><span class="ai-tag green">✓ No complications</span><span class="ai-tag green">✓ Wound healing normal</span><span class="ai-tag">📋 Physio: Week 4 protocol</span></div></div>
+    </div>
+    <div style="background:var(--teal-light);border-radius:10px;padding:1rem;margin-top:1rem;border:1px solid var(--teal-pale);text-align:center;">
+      <div style="font-size:1.1rem;font-weight:700;color:var(--teal);margin-bottom:4px;">🎉 Patient Journey Complete</div>
+      <div style="font-size:13px;color:var(--text-muted);">Full record anchored to blockchain. EMI auto-debit active. Next follow-up: 90-day post-op review.</div>
+    </div>
+    <div class="step-actions"><button class="btn btn-navy" onclick="resetJourney()">↺ Restart Demo</button></div>
+  </div>`,
+];
+
+let currentStep = 0;
+
+function buildJourney() {
+  const row = document.getElementById('steps-row');
+  const content = document.getElementById('step-content');
+  row.innerHTML = steps.map((s,i) => `
+    <div class="step-dot ${i===0?'current':''}" id="dot-${i}" onclick="goStep(${i})">
+      <div class="step-num">${s.short}</div>
+      <div class="step-label">${s.label}</div>
+    </div>`).join('');
+  content.innerHTML = panes.join('');
+}
+
+function goStep(n) {
+  // panes
+  document.querySelectorAll('.step-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('pane-'+n).classList.add('active');
+  // dots
+  document.querySelectorAll('.step-dot').forEach((d,i) => {
+    d.classList.remove('done','current');
+    if (i < n) d.classList.add('done');
+    if (i === n) d.classList.add('current');
+  });
+  // progress
+  document.getElementById('progress-bar').style.width = Math.round((n/(steps.length-1))*100)+'%';
+  currentStep = n;
+  toast(n < steps.length-1 ? `Step ${n+1} of ${steps.length}` : 'Journey complete!');
+}
+
+function resetJourney() { goStep(0); }
+
+// ===================== BLOCKCHAIN =====================
+const bcEvents = [
+  { title: 'Patient Registration', hash: '0x4f2a...c89b', time: '10:02 AM', actor: 'System', verified: true },
+  { title: 'AI Triage Report Anchored', hash: '0x8c71...d13f', time: '10:07 AM', actor: 'AI Engine', verified: true },
+  { title: 'Specialist Approval Signed', hash: '0xa3b9...e80a', time: '10:24 AM', actor: 'Dr. Krishnamurti', verified: true },
+  { title: 'Hospital Selection Logged', hash: '0x1f6c...9b2e', time: '11:05 AM', actor: 'Patient', verified: true },
+  { title: 'Financial Consent Recorded', hash: '0x7d02...c45f', time: '11:18 AM', actor: 'FinTech Module', verified: true },
+];
+
+const futureEvents = [
+  { title: 'Treatment Commenced', hash: '0x2e9a...f71c', time: 'Pending', actor: 'Fortis Hospital', verified: false },
+  { title: 'Surgery Completion Report', hash: '0x5b3d...a09e', time: 'Pending', actor: 'Surgeon', verified: false },
+  { title: 'Discharge Summary Anchored', hash: '0x9c8f...b34a', time: 'Pending', actor: 'Hospital', verified: false },
+];
+
+let bcIndex = 0;
+
+function renderBlockchain() {
+  const container = document.getElementById('bc-timeline');
+  container.innerHTML = bcEvents.map(e => `
+    <div class="bc-event">
+      <div class="bc-block verified">
+        <div class="bc-block-header">
+          <span class="bc-block-title">${e.title}</span>
+          <span class="bc-verified-badge">✓ Verified</span>
+        </div>
+        <div class="bc-hash">${e.hash}</div>
+        <div class="bc-meta" style="margin-top:6px;"><span>🕒 ${e.time}</span><span>👤 ${e.actor}</span></div>
+      </div>
+    </div>`).join('') +
+  (bcIndex < futureEvents.length ? futureEvents.slice(0, 1+bcIndex).map((e,i) => `
+    <div class="bc-event pending">
+      <div class="bc-block pending">
+        <div class="bc-block-header">
+          <span class="bc-block-title" style="color:var(--text-hint);">${e.title}</span>
+          <span class="bc-pending-badge">Pending</span>
+        </div>
+        <div style="font-size:10px;color:var(--text-hint);margin-top:4px;">Awaiting event trigger · Hash will be generated on completion</div>
+      </div>
+    </div>`).join('') : '');
+}
+
+function addBlockchainEvent() {
+  if (bcIndex < futureEvents.length) {
+    const ev = futureEvents[bcIndex];
+    ev.verified = true;
+    ev.time = new Date().toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit'});
+    bcEvents.push(ev);
+    bcIndex++;
+    renderBlockchain();
+    toast('Block anchored to ledger');
+  } else {
+    toast('All events recorded!');
+  }
+}
+
+// ===================== EMI CALC =====================
+function calcEMI() {
+  const P = parseFloat(document.getElementById('loan-amount').value) || 0;
+  const n = parseInt(document.getElementById('loan-tenure').value);
+  const r = parseFloat(document.getElementById('loan-rate').value) / 12 / 100;
+  const emi = r === 0 ? P/n : P * r * Math.pow(1+r,n) / (Math.pow(1+r,n)-1);
+  const total = emi * n;
+  const interest = total - P;
+  const fmt = v => '₹' + Math.round(v).toLocaleString('en-IN');
+  document.getElementById('emi-monthly').textContent = fmt(emi);
+  document.getElementById('emi-interest').textContent = fmt(interest);
+  document.getElementById('emi-total').textContent = fmt(total);
+}
+
+// ===================== INIT =====================
+buildJourney();
+renderBlockchain();
+calcEMI();
+</script>
+</body>
+</html>
